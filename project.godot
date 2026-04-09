@@ -1,0 +1,8 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="The-BET"
+run/main_scene="res://scenes/battle_engine.tscn"
+config/features=PackedStringArray("4.2")
+config/icon="res://icon.svg"

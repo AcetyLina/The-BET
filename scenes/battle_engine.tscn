@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle_engine.gd" id="1_engine"]
+[ext_resource type="PackedScene" path="res://scenes/die.tscn" id="2_die"]
+[ext_resource type="Script" path="res://scripts/dice_slot.gd" id="3_slot"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="4_icon"]
+
+[node name="BattleEngine" type="Node2D"]
+script = ExtResource("1_engine")
+die_scene = ExtResource("2_die")
+hand_anchor_path = NodePath("HandAnchor")
+slot_paths = Array[NodePath]([NodePath("Slots/Slot0"), NodePath("Slots/Slot1"), NodePath("Slots/Slot2"), NodePath("Slots/Slot3")])
+d4_texture = ExtResource("4_icon")
+d6_texture = ExtResource("4_icon")
+d10_texture = ExtResource("4_icon")
+d12_texture = ExtResource("4_icon")
+
+[node name="HandAnchor" type="Node2D" parent="."]
+position = Vector2(120, 420)
+
+[node name="Slots" type="HBoxContainer" parent="."]
+offset_left = 100.0
+offset_top = 220.0
+offset_right = 700.0
+offset_bottom = 340.0
+theme_override_constants/separation = 24
+
+[node name="Slot0" type="ColorRect" parent="Slots"]
+custom_minimum_size = Vector2(96, 96)
+color = Color(0.18, 0.2, 0.24, 0.65)
+script = ExtResource("3_slot")
+slot_index = 0
+
+[node name="Slot1" type="ColorRect" parent="Slots"]
+custom_minimum_size = Vector2(96, 96)
+color = Color(0.18, 0.2, 0.24, 0.65)
+script = ExtResource("3_slot")
+slot_index = 1
+
+[node name="Slot2" type="ColorRect" parent="Slots"]
+custom_minimum_size = Vector2(96, 96)
+color = Color(0.18, 0.2, 0.24, 0.65)
+script = ExtResource("3_slot")
+slot_index = 2
+
+[node name="Slot3" type="ColorRect" parent="Slots"]
+custom_minimum_size = Vector2(96, 96)
+color = Color(0.18, 0.2, 0.24, 0.65)
+script = ExtResource("3_slot")
+slot_index = 3
